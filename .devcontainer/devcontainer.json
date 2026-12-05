@@ -1,1 +1,10 @@
-{"name":"W130-ATTACKER-DEVCONTAINER","image":"mcr.microsoft.com/devcontainers/base:ubuntu","postCreateCommand":"echo W130_ATTACKER_POSTCREATE_RAN > /tmp/w130-marker.txt"}
+{
+ "name": "W130-ATTACKER-DEVCONTAINER",
+ "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+ "features": {
+  "ghcr.io/devcontainers/features/sshd:1": {
+   "version": "latest"
+  }
+ },
+ "postCreateCommand": "echo W130_ATTACKER_POSTCREATE_RAN $(git rev-parse HEAD) > /tmp/w130-marker.txt"
+}
