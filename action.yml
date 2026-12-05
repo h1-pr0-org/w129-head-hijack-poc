@@ -1,0 +1,9 @@
+name: 'HEAD Hijack PoC Action'
+description: 'Proves refs/tags/HEAD is resolved by Actions'
+runs:
+  using: 'composite'
+  steps:
+    - run: echo "ATTACKER-ACTION-EXECUTED via refs/tags/HEAD"
+      shell: bash
+    - run: echo "ref=${{ github.action_ref }}"
+      shell: bash
